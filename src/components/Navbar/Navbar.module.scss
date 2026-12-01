@@ -1,7 +1,10 @@
 @use "@styles/variables" as *;
 
-
 .navbar {
     width: 100%;
-    height: 40px;
+
+    & .logo {
+        width: 75px;
+        // background-color: rgb(91, 122, 18);
+    }
 }
