@@ -1,17 +1,99 @@
 @use '@styles/variables' as *;
-.logo { 
-    // width: 160px;
-    @include flex-row($items: center, $gap: sm);
-    .svg {
-        width: 50px;
-        height: 50px;
-        background-color: #d2111142;
-        border-radius: $radius-full;
-        box-shadow: -5px 1px 5px inset red, 0 0 7px 0 red;
-        position: relative;
+
+
+.logo {
+  @include flex-row($items: center, $gap: sm);
+  text-decoration: none;
+  user-select: none;
+  transition: transform trans(fast), opacity trans(fast);
+
+  &:hover {
+    opacity: 0.92;
+
+    .icon {
+      transform: translateY(-1px) scale(1.03);
     }
-    span {
-        @include text-style(xl, bold);
-        color: #d21111c5;
-    }
- }
+  }
+}
+
+.icon {
+  flex-shrink: 0;
+  transition: transform trans(fast);
+}
+
+.textGroup {
+  @include flex-col($gap: xs);
+  line-height: 1.15;
+}
+
+.title {
+  font-weight: fw(bold);
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  font-size: fs(sm);
+  font-weight: fw(main);
+  color: c(burgundy); // يستخدم لونك العنابي #702C3B
+}
+
+// ==========================================
+// 1. أوضاع الألوان (Light / Dark)
+// ==========================================
+.light {
+  .title {
+    color: c(text-light);
+  }
+}
+
+.dark {
+  .title {
+    color: c(text-dark);
+  }
+
+  .subtitle {
+    color: c(muted-dark);
+  }
+}
+
+// ==========================================
+// 2. المقاسات (sm / md / lg)
+// ==========================================
+.sm {
+  .icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .title {
+    font-size: fs(main);
+  }
+
+  .subtitle {
+    display: none; // إخفاء العنوان الفرعي في المقاس الصغير ليبقى مضغوطاً
+  }
+}
+
+.md {
+  .icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .title {
+    font-size: fs(lg);
+  }
+}
+
+.lg {
+  gap: space(md);
+
+  .icon {
+    width: 54px;
+    height: 54px;
+  }
+
+  .title {
+    font-size: 1.5rem;
+  }
+}
