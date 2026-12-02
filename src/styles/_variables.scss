@@ -1,7 +1,10 @@
+@use 'sass:map';
 @use 'colors' as *;
 
-// الخطوط والمسافات
-$font-sans: 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif;
+// ==========================================
+// 1. المتغيرات الأساسية (Tokens)
+// ==========================================
+$font-sans: "IBM Plex Sans Arabic", sans-serif;
 $font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
 $radius-sm: 6px;
@@ -14,6 +17,20 @@ $spacing-sm: 0.5rem;  // 8px
 $spacing-md: 1rem;    // 16px
 $spacing-lg: 1.5rem;  // 24px
 $spacing-xl: 2.5rem;  // 40px
+$spacing-xxl: 3rem;   // 48px
+$spacing-xxxl: 5rem;  // 80px
+
+/* أوزان الخط (Font Weights) */
+$fw-sm: 400;
+$fw-main: 500;
+$fw-bold: 700;
+
+/* أحجام الخطوط بوحدة rem (Font Sizes) */
+$fs-sm: 0.75rem;   // 12px
+$fs-md: 0.875rem;  // 14px
+$fs-main: 1rem;    // 16px
+$fs-lg: 1.25rem;   // 20px
+$fs-xl: 2.5rem;    // 40px
 
 $container-max-width: 1280px;
 $transition-fast: 150ms ease;
@@ -24,3 +41,127 @@ $bp-sm: 640px;
 $bp-md: 768px;
 $bp-lg: 1024px;
 $bp-xl: 1280px;
+
+// ==========================================
+// 2. خرائط الأسماء المختصرة (Maps)
+// ==========================================
+$spacings: (
+  'xs': $spacing-xs,
+  'sm': $spacing-sm,
+  'md': $spacing-md,
+  'lg': $spacing-lg,
+  'xl': $spacing-xl,
+  'xxl': $spacing-xxl,
+  'xxxl': $spacing-xxxl,
+);
+
+$font-sizes: (
+  'sm': $fs-sm,
+  'md': $fs-md,
+  'main': $fs-main,
+  'lg': $fs-lg,
+  'xl': $fs-xl,
+);
+
+$font-weights: (
+  'sm': $fw-sm,
+  'main': $fw-main,
+  'bold': $fw-bold,
+);
+
+$radii: (
+  'sm': $radius-sm,
+  'md': $radius-md,
+  'lg': $radius-lg,
+  'full': $radius-full,
+);
+
+$breakpoints: (
+  'sm': $bp-sm,
+  'md': $bp-md,
+  'lg': $bp-lg,
+  'xl': $bp-xl,
+);
+
+$transitions: (
+  'fast': $transition-fast,
+  'base': $transition-base,
+);
+
+// ==========================================
+// 3. دوال الجلب حسب الاسم المختصر (Functions)
+// ==========================================
+
+// دالة مساعدة داخلية للبحث والتحقق من وجود المفتاح
+@function _get-token($map, $key, $group-name) {
+  @if not map.has-key($map, $key) {
+    @error "المفتاح '#{$key}' غير موجود في مجموعة #{$group-name}";
+  }
+  @return map.get($map, $key);
+}
+
+// المسافات والـ gap والـ padding والـ margin: space(md)
+@function space($key) {
+  @return _get-token($spacings, $key, 'spacings');
+}
+
+// حجم الخط: fs(lg)
+@function fs($key) {
+  @return _get-token($font-sizes, $key, 'font-sizes');
+}
+
+// وزن الخط: fw(bold)
+@function fw($key) {
+  @return _get-token($font-weights, $key, 'font-weights');
+}
+
+// استدارة الحواف: radius(md)
+@function radius($key) {
+  @return _get-token($radii, $key, 'radii');
+}
+
+// نقاط التجاوب: bp(md)
+@function bp($key) {
+  @return _get-token($breakpoints, $key, 'breakpoints');
+}
+
+// سرعة الانتقال: trans(fast)
+@function trans($key) {
+  @return _get-token($transitions, $key, 'transitions');
+}
+
+// ==========================================
+// 4. الميكسينز (Mixins) المبنية على الدوال
+// ==========================================
+
+@mixin container-box($bg: bg-light, $text: text-light) {
+  background-color: c($bg);
+  color: c($text);
+  padding: space(xxxl) space(xl) space(xxl) space(xl);
+
+  @media (max-width: bp(md)) {
+    padding: space(xl) space(md) space(lg) space(md);
+  }
+}
+
+@mixin flex-col($gap: xs, $justify: flex-start, $items: stretch) {
+  display: flex;
+  flex-direction: column;
+  gap: space($gap);
+  justify-content: $justify;
+  align-items: $items;
+}
+
+@mixin flex-row($justify: flex-start, $items: stretch, $gap: xs) {
+  display: flex;
+  flex-direction: row;
+  gap: space($gap);
+  justify-content: $justify;
+  align-items: $items;
+}
+
+@mixin text-style($size: main, $weight: main, $color: text-light) {
+  font-size: fs($size);
+  font-weight: fw($weight);
+  color: c($color);
+}

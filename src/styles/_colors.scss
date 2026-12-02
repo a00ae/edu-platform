@@ -1,3 +1,5 @@
+@use 'sass:map';
+
 // الألوان الأساسية والهوية
 $color-primary: #2563eb;
 $color-primary-hover: #1d4ed8;
@@ -19,3 +21,44 @@ $surface-dark: #111827;
 $text-dark: #f8fafc;
 $text-muted-dark: #94a3b8;
 $border-dark: #1e293b;
+
+// الازرار
+$btn-burgundy: #702C3B;
+$btn-burgundy-hover: #5a222e; //  hover
+
+// خريطة مركزية للأسماء المختصرة
+$colors: (
+  // أساسية
+  'primary': $color-primary,
+  'primary-hover': $color-primary-hover,
+  'secondary': $color-secondary,
+  'success': $color-success,
+  'warning': $color-warning,
+  'danger': $color-danger,
+
+  // خلفيات وأسطح (Light / Dark)
+  'bg-light': $bg-light,
+  'bg-dark': $bg-dark,
+  'surface-light': $surface-light,
+  'surface-dark': $surface-dark,
+
+  // نصوص وحدود (Light / Dark)
+  'text-light': $text-light,
+  'text-dark': $text-dark,
+  'muted-light': $text-muted-light,
+  'muted-dark': $text-muted-dark,
+  'border-light': $border-light,
+  'border-dark': $border-dark,
+
+    //ازرار
+    'burgundy': $btn-burgundy,
+    'burgundy-hover': $btn-burgundy-hover,
+);
+
+// دالة تجلب اللون بالاسم المختصر وتنبهك لو كتبت اسماً غير موجود
+@function c($name) {
+  @if not map.has-key($colors, $name) {
+    @error "اللون '#{$name}' غير موجود في خريطة $colors";
+  }
+  @return map.get($colors, $name);
+}
