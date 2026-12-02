@@ -2,9 +2,6 @@
 
 .navbar {
     width: 100%;
-
-    & .logo {
-        width: 75px;
-        // background-color: rgb(91, 122, 18);
-    }
+    padding: $spacing-xs $spacing-sm $spacing-xs $spacing-sm;
+  
 }
