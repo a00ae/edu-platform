@@ -1,6 +1,6 @@
-@use 'sass:map';
-
-// الألوان الأساسية والهوية
+// ==========================================
+// 1. الألوان الخام (Raw Palette)
+// ==========================================
 $color-primary: #2563eb;
 $color-primary-hover: #1d4ed8;
 $color-secondary: #0ea5e9;
@@ -8,57 +8,50 @@ $color-success: #16a34a;
 $color-warning: #d97706;
 $color-danger: #dc2626;
 
-// الألوان المحايدة - الوضع الفاتح (Light)
+$btn-burgundy: #702C3B;
+$btn-burgundy-hover: #5a222e;
+
+// درجات الفاتح والداكن
 $bg-light: #f8fafc;
 $surface-light: #ffffff;
 $text-light: #0f172a;
 $text-muted-light: #475569;
 $border-light: #e2e8f0;
 
-// الألوان المحايدة - الوضع الداكن (Dark)
 $bg-dark: #0b1120;
 $surface-dark: #111827;
 $text-dark: #f8fafc;
 $text-muted-dark: #adadae;
 $border-dark: #1e293b;
 
-// الازرار
-$btn-burgundy: #702C3B;
-$btn-burgundy-hover: #5a222e; //  hover
+// ==========================================
+// 2. متغيرات CSS الحية (تستجيب للوضع الداكن)
+// ==========================================
+:root {
+  --color-primary: #{$color-primary};
+  --color-primary-hover: #{$color-primary-hover};
+  --color-secondary: #{$color-secondary};
+  --color-success: #{$color-success};
+  --color-warning: #{$color-warning};
+  --color-danger: #{$color-danger};
 
-// خريطة مركزية للأسماء المختصرة
-$colors: (
-  // أساسية
-  'primary': $color-primary,
-  'primary-hover': $color-primary-hover,
-  'secondary': $color-secondary,
-  'success': $color-success,
-  'warning': $color-warning,
-  'danger': $color-danger,
+  --btn-burgundy: #{$btn-burgundy};
+  --btn-burgundy-hover: #{$btn-burgundy-hover};
 
-  // خلفيات وأسطح (Light / Dark)
-  'bg-light': $bg-light,
-  'bg-dark': $bg-dark,
-  'surface-light': $surface-light,
-  'surface-dark': $surface-dark,
+  // ألوان الثيم الافتراضي (الفاتح)
+  --bg-page: #{$bg-light};
+  --bg-surface: #{$surface-light};
+  --text-main: #{$text-light};
+  --text-muted: #{$text-muted-light};
+  --border-color: #{$border-light};
+  --login-bg: #adadae47;
+}
 
-  // نصوص وحدود (Light / Dark)
-  'text-light': $text-light,
-  'text-dark': $text-dark,
-  'muted-light': $text-muted-light,
-  'muted-dark': $text-muted-dark,
-  'border-light': $border-light,
-  'border-dark': $border-dark,
-
-    //ازرار
-    'burgundy': $btn-burgundy,
-    'burgundy-hover': $btn-burgundy-hover,
-);
-
-// دالة تجلب اللون بالاسم المختصر وتنبهك لو كتبت اسماً غير موجود
-@function c($name) {
-  @if not map.has-key($colors, $name) {
-    @error "اللون '#{$name}' غير موجود في خريطة $colors";
-  }
-  @return map.get($colors, $name);
+[data-theme='dark'] {
+  --bg-page: #{$bg-dark};
+  --bg-surface: #{$surface-dark};
+  --text-main: #{$text-dark};
+  --text-muted: #{$text-muted-dark};
+  --border-color: #{$border-dark};
+  --login-bg: rgba(255, 255, 255, 0.08);
 }

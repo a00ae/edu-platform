@@ -1,16 +1,16 @@
 @use "@styles/variables" as *;
 
 .navbar {
-    width: 100%;
-    padding: $spacing-md $spacing-lg $spacing-md $spacing-lg;
-    @include flex-row(space-between, center, xs);
-    box-shadow: 0 0 0 1px rgb(0 0 0 / .10);
-    
+  width: 100%;
+  padding: space('md') space('lg');
+  background-color: var(--bg-surface);
+  box-shadow: inset 0 -1px 0 var(--border-color);
+  @include flex-row(space-between, center, xs);
 }
 
 // Mobile
-@media (max-width: $bp-md) {
-    .navbar {
-        padding: $spacing-sm $spacing-sm $spacing-sm $spacing-sm;
-    }
+@media (max-width: bp('md')) {
+  .navbar {
+    padding: space('sm');
+  }
 }
