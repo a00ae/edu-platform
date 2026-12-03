@@ -1,57 +1,56 @@
 @use "@styles/variables" as *;
+
 // Desktop
-ul {
-  list-style: none;
-}
 .nav-menu {
-  @include flex-row( center, center,  sm);
-  li {
-  // إذا أردت مسافة بين عناصر القائمة ضعها هنا (مثل margin أو gap على ul)
+  @include flex-row(center, center, sm);
   list-style: none;
 
-  a {
-    position: relative;
-    display: inline-block; // ضروري حتى يأخذ padding و overflow و transform بشكل صحيح
-    padding: $spacing-sm $spacing-lg;
-    border-radius: $radius-sm;
-    overflow: hidden;
-    cursor: pointer;
-    text-decoration: none;
+  li {
+    list-style: none;
 
-    @include text-style(lg, main, muted-dark);
-    transition: color $transition-fast;
-
-    // طبقة الخلفية المتحركة داخل الرابط
-    &::before {
-      content: "";
-      position: absolute;
-      inset: 0; // تعادل top: 0; left: 0; width: 100%; height: 100%;
-      background-color: #4a3f4136;
-      transform: translateY(100%);
-      transition: transform $transition-fast;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    // ضمان بقاء النص فوق طبقة ::before
-    > * {
+    a {
       position: relative;
-      z-index: 1;
-    }
+      display: inline-block; // ضروري حتى يأخذ padding و overflow و transform بشكل صحيح
+      padding: space('sm') space('lg');
+      border-radius: radius('sm');
+      overflow: hidden;
+      cursor: pointer;
+      text-decoration: none;
 
-    &:hover {
-      color: $text-light;
+      @include text-style(lg, main, var(--text-muted));
+      transition: color trans('fast');
 
+      // طبقة الخلفية المتحركة داخل الرابط
       &::before {
-        transform: translateY(0);
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-color: #4a3f4136;
+        transform: translateY(100%);
+        transition: transform trans('fast');
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      // ضمان بقاء النص أو أي عنصر داخلي فوق طبقة ::before
+      > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      &:hover {
+        color: var(--text-main);
+
+        &::before {
+          transform: translateY(0);
+        }
       }
     }
   }
 }
-}
 
-// Mobile 
-@media (max-width: $bp-md) {
+// Mobile
+@media (max-width: bp('md')) {
   .nav-menu {
     display: none;
   }

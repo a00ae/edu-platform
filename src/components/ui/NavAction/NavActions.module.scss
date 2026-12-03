@@ -1,54 +1,51 @@
 @use "@styles/variables" as *;
 
 .nav-actions {
-  @include flex-row( $gap: xs);
+  @include flex-row($gap: xs);
+
   & .theme-btn {
-    padding: calc($spacing-sm + 5px) ;
-    border-radius:  $radius-md;
+    padding: calc(#{space("sm")} + 5px);
+    border-radius: radius("md");
     box-shadow:
       inset 0 0 0 2px #adadae47,
       0 1px 1px color-mix(in srgb, black 4%, rgba(0, 0, 0, 0));
+
     & svg {
-      fill: $text-light;
+      fill: var(--text-main);
     }
   }
 
   & .action-link {
-    padding: $spacing-sm $spacing-md;
-    border-radius: $radius-md;
-    @include text-style(lg, main);
+    padding: space("sm") space("md");
+    border-radius: radius("md");
+    @include text-style(lg, main, var(--text-muted));
 
     &.login-btn {
-      color: $text-light;
-      $text-muted-dark: #adadae47;
-      background-color: $text-muted-dark;
+      color: var(--text-main);
+      background-color: var(--login-bg);
     }
 
     &.register-btn {
-        background-color: $btn-burgundy;
-        color: $text-dark;
+      background-color: var(--btn-burgundy);
+      color: #fff;
     }
-
- 
   }
 }
 
 // Mobile
-@media (max-width: $bp-md) {
-    .nav-actions {
-        
-        & .theme-btn {
-            padding: $spacing-xs;
-            display: none;
-        }
-
-        & .action-link {
-            padding: $spacing-xs $spacing-sm;
-            &.login-btn {
-                display: none;
-            }
-        }
+@media (max-width: bp("md")) {
+  .nav-actions {
+    & .theme-btn {
+      padding: space("xs");
+      display: none;
     }
 
+    & .action-link {
+      padding: space("xs") space("sm");
 
+      &.login-btn {
+        display: none;
+      }
+    }
+  }
 }

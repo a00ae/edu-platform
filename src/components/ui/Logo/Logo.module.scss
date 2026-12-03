@@ -14,7 +14,7 @@ $size: 70px;
 }
 
 // Mobile
-@media (max-width: $bp-md) {
+@media (max-width: bp('md')) {
   .logo {
     $size: 50px;
     width: $size;
