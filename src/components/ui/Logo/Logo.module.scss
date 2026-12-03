@@ -1,35 +1,23 @@
 @use '@styles/variables' as *;
 
+// logo width
+$size: 70px;
 
 .logo {
   @include flex-row(center, center);
   text-decoration: none;
   user-select: none;
   transition: transform trans(fast), opacity trans(fast);
-  width: 100px;
-  height: 100px;
-position: relative;
-  & span[data-logo] {
-    @include text-style(xl, main, text-dark);
-  }
-
-  & .color-logo {
-    position: absolute;
-            left: 0;
-    top: 0;
-    width: 8px;
-    height: 8px;
-    border-radius: 1px;
-  }
-
-  & .color-logo[data-rd] {
-    transform: translate(12px, 22px);
-    background-color: #FF9800;
-  }
-  & .color-logo[data-bl] {
-    transform: translate(14px, 23px);
-    background-color: #ff9600ba;
-
-  }
+  width: $size;
+  height: $size;
+  position: relative;
 }
 
+// Mobile
+@media (max-width: $bp-md) {
+  .logo {
+    $size: 50px;
+    width: $size;
+    height: $size;
+  }
+}
