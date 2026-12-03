@@ -3,6 +3,8 @@
 .navbar {
     width: 100%;
     padding: $spacing-md $spacing-lg $spacing-md $spacing-lg;
+    @include flex-row(space-between, center, xs);
+    box-shadow: 0 0 0 1px rgb(0 0 0 / .10);
     
 }
 
