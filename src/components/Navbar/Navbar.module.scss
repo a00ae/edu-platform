@@ -2,6 +2,13 @@
 
 .navbar {
     width: 100%;
-    padding: $spacing-xs $spacing-md $spacing-xs $spacing-md;
-  
+    padding: $spacing-md $spacing-lg $spacing-md $spacing-lg;
+    
+}
+
+// Mobile
+@media (max-width: $bp-md) {
+    .navbar {
+        padding: $spacing-sm $spacing-sm $spacing-sm $spacing-sm;
+    }
 }
