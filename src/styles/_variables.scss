@@ -100,5 +100,11 @@ $transitions: (
 @mixin text-style($size: main, $weight: main, $color: text-main) {
   font-size: fs($size);
   font-weight: fw($weight);
-  color: var(--#{$color});
+  @if str-starts-with(#{$color}, 'var(') {
+    color: #{$color};
+  } @else if str-starts-with(#{$color}, '#') or str-starts-with(#{$color}, 'rgb') or str-starts-with(#{$color}, 'hsl') {
+    color: #{$color};
+  } @else {
+    color: var(--#{$color});
+  }
 }

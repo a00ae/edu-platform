@@ -17,7 +17,7 @@
       cursor: pointer;
       text-decoration: none;
 
-      @include text-style(lg, main, var(--text-muted));
+      @include text-style(lg, main, text-muted);
       transition: color trans('fast');
 
       // طبقة الخلفية المتحركة داخل الرابط
