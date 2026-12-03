@@ -1,0 +1,58 @@
+@use "@styles/variables" as *;
+// Desktop
+ul {
+  list-style: none;
+}
+.nav-menu {
+  @include flex-row( center, center,  sm);
+  li {
+  // إذا أردت مسافة بين عناصر القائمة ضعها هنا (مثل margin أو gap على ul)
+  list-style: none;
+
+  a {
+    position: relative;
+    display: inline-block; // ضروري حتى يأخذ padding و overflow و transform بشكل صحيح
+    padding: $spacing-sm $spacing-lg;
+    border-radius: $radius-sm;
+    overflow: hidden;
+    cursor: pointer;
+    text-decoration: none;
+
+    @include text-style(lg, main, muted-dark);
+    transition: color $transition-fast;
+
+    // طبقة الخلفية المتحركة داخل الرابط
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0; // تعادل top: 0; left: 0; width: 100%; height: 100%;
+      background-color: #4a3f4136;
+      transform: translateY(100%);
+      transition: transform $transition-fast;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    // ضمان بقاء النص فوق طبقة ::before
+    > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    &:hover {
+      color: $text-light;
+
+      &::before {
+        transform: translateY(0);
+      }
+    }
+  }
+}
+}
+
+// Mobile 
+@media (max-width: $bp-md) {
+  .nav-menu {
+    display: none;
+  }
+}
