@@ -154,7 +154,6 @@ $transitions: (
 
 @mixin flex-row($justify: flex-start, $items: stretch, $gap: xs) {
   display: flex;
-  flex-direction: row;
   gap: space($gap);
   justify-content: $justify;
   align-items: $items;

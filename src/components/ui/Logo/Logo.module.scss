@@ -2,98 +2,34 @@
 
 
 .logo {
-  @include flex-row($items: center, $gap: sm);
+  @include flex-row(center, center);
   text-decoration: none;
   user-select: none;
   transition: transform trans(fast), opacity trans(fast);
+  width: 100px;
+  height: 100px;
+position: relative;
+  & span[data-logo] {
+    @include text-style(xl, main, text-dark);
+  }
 
-  &:hover {
-    opacity: 0.92;
+  & .color-logo {
+    position: absolute;
+            left: 0;
+    top: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 1px;
+  }
 
-    .icon {
-      transform: translateY(-1px) scale(1.03);
-    }
+  & .color-logo[data-rd] {
+    transform: translate(12px, 22px);
+    background-color: #FF9800;
+  }
+  & .color-logo[data-bl] {
+    transform: translate(14px, 23px);
+    background-color: #ff9600ba;
+
   }
 }
 
-.icon {
-  flex-shrink: 0;
-  transition: transform trans(fast);
-}
-
-.textGroup {
-  @include flex-col($gap: xs);
-  line-height: 1.15;
-}
-
-.title {
-  font-weight: fw(bold);
-  letter-spacing: -0.01em;
-}
-
-.subtitle {
-  font-size: fs(sm);
-  font-weight: fw(main);
-  color: c(burgundy); // يستخدم لونك العنابي #702C3B
-}
-
-// ==========================================
-// 1. أوضاع الألوان (Light / Dark)
-// ==========================================
-.light {
-  .title {
-    color: c(text-light);
-  }
-}
-
-.dark {
-  .title {
-    color: c(text-dark);
-  }
-
-  .subtitle {
-    color: c(muted-dark);
-  }
-}
-
-// ==========================================
-// 2. المقاسات (sm / md / lg)
-// ==========================================
-.sm {
-  .icon {
-    width: 32px;
-    height: 32px;
-  }
-
-  .title {
-    font-size: fs(main);
-  }
-
-  .subtitle {
-    display: none; // إخفاء العنوان الفرعي في المقاس الصغير ليبقى مضغوطاً
-  }
-}
-
-.md {
-  .icon {
-    width: 42px;
-    height: 42px;
-  }
-
-  .title {
-    font-size: fs(lg);
-  }
-}
-
-.lg {
-  gap: space(md);
-
-  .icon {
-    width: 54px;
-    height: 54px;
-  }
-
-  .title {
-    font-size: 1.5rem;
-  }
-}
