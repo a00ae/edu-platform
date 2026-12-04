@@ -24,6 +24,8 @@ $text-dark: #f8fafc;
 $text-muted-dark: #adadae;
 $border-dark: #1e293b;
 
+$hover-bg-color: #4a3f4136;
+
 // ==========================================
 // 2. متغيرات CSS الحية (تستجيب للوضع الداكن)
 // ==========================================
@@ -45,6 +47,7 @@ $border-dark: #1e293b;
   --text-muted: #{$text-muted-light};
   --border-color: #{$border-light};
   --login-bg: #adadae47;
+  --hover-bg-color: #{$hover-bg-color};
 }
 
 [data-theme='dark'] {
@@ -54,4 +57,5 @@ $border-dark: #1e293b;
   --text-muted: #{$text-muted-dark};
   --border-color: #{$border-dark};
   --login-bg: rgba(255, 255, 255, 0.08);
+  --hover-bg-color: rgba(255, 255, 255, 0.08);
 }

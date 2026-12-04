@@ -3,7 +3,8 @@
 .nav-actions {
   @include flex-row($gap: xs);
 
-  & .theme-btn {
+  & .theme-btn,
+  .menu-list-btn {
     padding: calc(#{space("sm")} + 5px);
     border-radius: radius("md");
     box-shadow:
@@ -18,7 +19,8 @@
   & .action-link {
     padding: space("sm") space("md");
     border-radius: radius("md");
-    @include text-style(lg, main, var(--text-muted));
+    @include text-style(lg, main, text-muted);
+    @include flex-row(center, center);
 
     &.login-btn {
       color: var(--text-main);
@@ -36,15 +38,59 @@
 @media (max-width: bp("md")) {
   .nav-actions {
     & .theme-btn {
-      padding: space("xs");
       display: none;
     }
 
     & .action-link {
       padding: space("xs") space("sm");
+      @include text-style(sm, bold);
 
       &.login-btn {
         display: none;
+      }
+    }
+
+    & .menu-list-btn {
+      position: relative;
+      padding: space("sm");
+      width: 40px;
+      height: 40px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+
+      & span {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 22px;
+        height: 2px;
+        border-radius: radius("sm");
+        background-color: var(--text-main);
+        transform-origin: center;
+        transition:
+          transform trans("base"),
+          opacity trans("fast"),
+          background-color trans("fast");
+
+        &[data-top] {
+          transform: translate(-50%, calc(-50% - 4px));
+        }
+
+        &[data-bottom] {
+          transform: translate(-50%, calc(-50% + 4px));
+        }
+      }
+
+      // حالة فتح النافذة -> يتحول إلى حرف X
+      &.is-open {
+        & span[data-top] {
+          transform: translate(-50%, -50%) rotate(45deg);
+        }
+
+        & span[data-bottom] {
+          transform: translate(-50%, -50%) rotate(-45deg);
+        }
       }
     }
   }

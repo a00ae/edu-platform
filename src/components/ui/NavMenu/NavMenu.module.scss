@@ -1,10 +1,8 @@
 @use "@styles/variables" as *;
-
+@use 'sass:string';
 // Desktop
 .nav-menu {
   @include flex-row(center, center, sm);
-  list-style: none;
-
   li {
     list-style: none;
 
@@ -25,7 +23,7 @@
         content: "";
         position: absolute;
         inset: 0;
-        background-color: #4a3f4136;
+        background-color: var(--hover-bg-color);
         transform: translateY(100%);
         transition: transform trans('fast');
         z-index: 0;
@@ -39,7 +37,7 @@
       }
 
       &:hover {
-        color: var(--text-main);
+      color: var(--text-main);
 
         &::before {
           transform: translateY(0);
@@ -50,7 +48,7 @@
 }
 
 // Mobile
-@media (max-width: bp('md')) {
+@media (max-width: bp('lg')) {
   .nav-menu {
     display: none;
   }

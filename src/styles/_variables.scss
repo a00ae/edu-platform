@@ -1,5 +1,6 @@
 @use 'sass:map';
 @use 'colors' as *;
+@use 'sass:string';
 // ==========================================
 // 1. المتغيرات الأساسية (Tokens)
 // ==========================================
@@ -100,11 +101,16 @@ $transitions: (
 @mixin text-style($size: main, $weight: main, $color: text-main) {
   font-size: fs($size);
   font-weight: fw($weight);
-  @if str-starts-with(#{$color}, 'var(') {
-    color: #{$color};
-  } @else if str-starts-with(#{$color}, '#') or str-starts-with(#{$color}, 'rgb') or str-starts-with(#{$color}, 'hsl') {
-    color: #{$color};
-  } @else {
-    color: var(--#{$color});
+
+  $raw: #{$color};
+  $resolved-color: var(--#{$raw});
+
+  @if string.index($raw, 'var(') == 1
+      or string.index($raw, '#') == 1
+      or string.index($raw, 'rgb') == 1
+      or string.index($raw, 'hsl') == 1 {
+    $resolved-color: $color;
   }
+
+  color: $resolved-color;
 }

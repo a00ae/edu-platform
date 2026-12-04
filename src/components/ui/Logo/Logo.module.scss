@@ -1,7 +1,7 @@
 @use '@styles/variables' as *;
 
 // logo width
-$size: 70px;
+$size: 60px;
 
 .logo {
   @include flex-row(center, center);
@@ -16,7 +16,7 @@ $size: 70px;
 // Mobile
 @media (max-width: bp('md')) {
   .logo {
-    $size: 50px;
+    $size: 45px;
     width: $size;
     height: $size;
   }
