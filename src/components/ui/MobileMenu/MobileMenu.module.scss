@@ -1,0 +1,67 @@
+@use "@styles/variables" as *;
+
+.mobile-menu {
+  position: fixed;
+  inset-inline: 0;
+  top: 64px; // أو متغير ارتفاع الـ Navbar إن كان ثابتاً
+  min-height: calc(100dvh - 64px);
+  padding: space("md");
+  background-color: var(--bg-surface);
+  z-index: 999;
+
+  @include flex-col($justify: space-between, $gap: md);
+
+  // الحالة المغلقة (الابتدائية)
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  pointer-events: none;
+transition:
+  opacity trans('base'),
+  transform trans('base'),
+  visibility 0s linear;
+transition-delay: 0s, 0s, 250ms;
+  
+
+  // حالة الفتح
+  &.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+
+    transition:
+      opacity trans("base"),
+      transform trans("base"),
+      visibility 0s linear 0s;
+  }
+
+  & .mobile-menu__nav {
+    @include flex-col($gap: xs);
+
+    & li {
+      list-style: none;
+      border-bottom: 1px solid var(--border-color);
+
+      a {
+        display: block;
+        padding: space("sm") space("md");
+      }
+    }
+  }
+
+  & .mobile-list-btn {
+    @include flex-row($justify: space-between, $gap: xs);
+
+    button {
+      @include flex-row(center, center, sm);
+      flex: 1;
+      padding: space("sm");
+      border-radius: radius("md");
+      transition:
+        background-color trans("fast"),
+        color trans("fast"),
+        transform trans("fast");
+    }
+  }
+}
