@@ -16,6 +16,10 @@
     }
   }
 
+  & .menu-list-btn {
+    display: none;
+  }
+
   & .action-link {
     padding: space("sm") space("md");
     border-radius: radius("md");
@@ -58,6 +62,7 @@
       background: transparent;
       border: none;
       cursor: pointer;
+      display: block;
 
       & span {
         position: absolute;
