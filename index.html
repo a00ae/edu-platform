@@ -10,20 +10,32 @@
     <link
       href="https://fonts.googleapis.com/css2?family=Aguafina+Script&family=Carter+One&family=Geist:ital,wght@0,100..900;1,100..900&family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=IBM+Plex+Sans+Arabic:wght@100;200;300;400;500;600;700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
       rel="stylesheet" />
-      <!-- التحقق من الوضع قبل تحميل المكونات -->
-      <script>
+    <!-- التحقق من الوضع قبل تحميل المكونات -->
+    <script>
       (function () {
         try {
-          if (localStorage.getItem("theme") === "dark") {
+          var saved = localStorage.getItem("theme"); // نفس المفتاح المستخدم في useTheme
+          var mode =
+            saved === "light" || saved === "dark" || saved === "system"
+              ? saved
+              : "system";
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var resolved =
+            mode === "system" ? (prefersDark ? "dark" : "light") : mode;
+
+          if (resolved === "dark") {
             document.documentElement.setAttribute("data-theme", "dark");
-            // أو على body إذا كان جاهزاً، والأفضل توحيد المحدّد في SCSS ليشمل [data-theme='dark']
+          } else {
+            document.documentElement.removeAttribute("data-theme");
           }
-        } catch (e) { console.log(e)}
+        } catch (e) {}
       })();
     </script>
     <title>edu-platform</title>
   </head>
-  <body  lang="ar" dir="rtl">
+  <body lang="ar" dir="rtl">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
