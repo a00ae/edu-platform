@@ -1,64 +1,46 @@
 import { NAV_ITEMS } from "@/constants/navigation";
 import Logo from "../ui/Logo/Logo";
 import { NavMenu } from "../ui/NavMenu/NavMenu";
-import steyles from "./Navbar.module.scss";
+import styles from "./Navbar.module.scss";
 import NavActions from "../ui/NavAction/NavActions";
-import { useEffect, useState } from "react";
+import { useState, useCallback } from "react";
 import MobileMenu from "../ui/MobileMenu/MobileMenu";
-
-const THEME_STORAGE_KEY = "theme";
-
-const getInitialDarkTheme = (): boolean => {
-  try {
-    const saved = localStorage.getItem(THEME_STORAGE_KEY);
-    if (saved === "dark") return true;
-    if (saved === "light") return false;
-  } catch (error) {
-    console.error("لم تتم عملية تغير الوضع الليلي", error);
-  }
-  return false;
-};
+import { useTheme } from "@/hooks/useTheme";
 
 const Navbar = () => {
-  const [isDark, setIsDark] = useState<boolean>(getInitialDarkTheme);
+  const { theme, resolvedTheme, setTheme } = useTheme();
   const [isOpen, setIsOpen] = useState<boolean>(false);
 
-  useEffect(() => {
-    const root = document.documentElement; // أو document.body إذا ثبّتّ عليه في السكريبت
-    if (isDark) {
-      root.setAttribute("data-theme", "dark");
-    } else {
-      root.removeAttribute("data-theme");
-    }
+  const isDark = resolvedTheme === "dark";
 
-    try {
-      localStorage.setItem("theme", isDark ? "dark" : "light");
-    } catch (e) {
-      console.error(e);
-    }
-  }, [isDark]);
+  const onToggleTheme = useCallback(() => {
+    setTheme(isDark ? "light" : "dark");
+  }, [isDark, setTheme]);
 
-  const onToggleTheme = () => {
-    setIsDark((prev) => !prev);
-  };
+  const onToggleMenu = useCallback(() => {
+    setIsOpen((prev) => !prev);
+  }, []);
 
-  
-
-  const onClose = () => {
-    setIsOpen(prev => !prev);
-  };
+  const onCloseMenu = useCallback(() => {
+    setIsOpen(false);
+  }, []);
 
   return (
-    <nav className={steyles["navbar"]}>
+    <nav className={styles["navbar"]}>
       <Logo />
       <NavMenu items={NAV_ITEMS} />
-      <NavActions isDark={isDark} onToggleTheme={onToggleTheme} onClose={onClose} isOpen={isOpen}/>
+      <NavActions
+        isDark={isDark}
+        onToggleTheme={onToggleTheme}
+        onClose={onToggleMenu}
+        isOpen={isOpen}
+      />
       <MobileMenu
         isOpen={isOpen}
-        isDark={isDark}
+        theme={theme}
         items={NAV_ITEMS}
-        onToggleTheme={onToggleTheme}
-        onClose={onClose}
+        onSelectTheme={setTheme}
+        onClose={onCloseMenu}
       />
     </nav>
   );
